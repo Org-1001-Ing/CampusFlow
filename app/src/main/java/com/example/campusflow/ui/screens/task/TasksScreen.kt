@@ -11,10 +11,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.campusflow.data.model.TaskStatus
 import com.example.campusflow.ui.components.TaskCard
 import com.example.campusflow.ui.components.liquidGlass
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.filled.Assignment
 
 import com.airbnb.lottie.compose.*
 
@@ -145,18 +152,51 @@ fun NewTaskDialog(
     var subject by remember { mutableStateOf("") }
     var desc by remember { mutableStateOf("") }
 
-    AlertDialog(
+    Dialog(
         onDismissRequest = onDismiss,
-        modifier = Modifier.liquidGlass(),
-        containerColor = Color(0x30000000), // Fondo muy oscuro pero transparente
-        title = { Text("Nueva Tarea", color = Color.White) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Card(
+            modifier = Modifier
+                .fillMaxWidth(0.9f)
+                .liquidGlass(24),
+            colors = CardDefaults.cardColors(containerColor = Color(0x35000000))
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(24.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                // Header
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(40.dp)
+                            .background(Color(0x3000C9FF), RoundedCornerShape(12.dp)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(Icons.Default.Assignment, contentDescription = null, tint = Color(0xFF00C9FF))
+                    }
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Text(
+                        text = "Nueva Tarea",
+                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                        color = Color.White
+                    )
+                }
+
+                HorizontalDivider(color = Color.White.copy(alpha = 0.1f))
+
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
                     label = { Text("Título de la tarea") },
                     singleLine = true,
+                    shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth(),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Color(0xFF00C9FF),
@@ -172,6 +212,7 @@ fun NewTaskDialog(
                     onValueChange = { subject = it },
                     label = { Text("Materia") },
                     singleLine = true,
+                    shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth(),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Color(0xFF00C9FF),
@@ -186,7 +227,8 @@ fun NewTaskDialog(
                     value = desc,
                     onValueChange = { desc = it },
                     label = { Text("Descripción (opcional)") },
-                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth().height(100.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Color(0xFF00C9FF),
                         unfocusedBorderColor = Color.White.copy(alpha = 0.3f),
@@ -196,26 +238,36 @@ fun NewTaskDialog(
                         unfocusedTextColor = Color.White
                     )
                 )
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = { if (title.isNotBlank()) onConfirm(title, subject, desc) },
-                enabled = title.isNotBlank() && subject.isNotBlank(),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF00C9FF),
-                    contentColor = Color.Black,
-                    disabledContainerColor = Color(0x30FFFFFF),
-                    disabledContentColor = Color.White.copy(alpha = 0.5f)
-                )
-            ) {
-                Text("Guardar")
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Cancelar", color = Color.White.copy(alpha = 0.7f))
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    TextButton(
+                        onClick = onDismiss,
+                        modifier = Modifier.padding(end = 8.dp)
+                    ) {
+                        Text("Cancelar", color = Color.White.copy(alpha = 0.7f))
+                    }
+                    
+                    Button(
+                        onClick = { if (title.isNotBlank()) onConfirm(title, subject, desc) },
+                        enabled = title.isNotBlank() && subject.isNotBlank(),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color(0xFF00C9FF),
+                            contentColor = Color.Black,
+                            disabledContainerColor = Color(0x30FFFFFF),
+                            disabledContentColor = Color.White.copy(alpha = 0.5f)
+                        )
+                    ) {
+                        Text("Guardar", fontWeight = FontWeight.Bold)
+                    }
+                }
             }
         }
-    )
+    }
 }

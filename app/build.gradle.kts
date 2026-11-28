@@ -50,6 +50,7 @@ dependencies {
     implementation("com.google.firebase:firebase-analytics")
     implementation("com.google.firebase:firebase-firestore") // Cloud Firestore
     implementation("com.google.firebase:firebase-auth") // Firebase Authentication
+    implementation("com.google.android.gms:play-services-auth:21.0.0") // Google Sign-In
     implementation("com.google.firebase:firebase-storage") // Firebase Storage (Profile Pictures)
 
     // Lottie (Animaciones Mágicas)

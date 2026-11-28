@@ -60,6 +60,23 @@ class AuthViewModel : ViewModel() {
             }
     }
 
+    fun signInWithGoogleCredential(idToken: String) {
+        _authState.value = AuthState.Loading
+        val credential = com.google.firebase.auth.GoogleAuthProvider.getCredential(idToken, null)
+        auth.signInWithCredential(credential)
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    _authState.value = AuthState.Success
+                } else {
+                    _authState.value = AuthState.Error(task.exception?.message ?: "Error al autenticar con Google")
+                }
+            }
+    }
+
+    fun setGoogleError(message: String) {
+        _authState.value = AuthState.Error(message)
+    }
+
     // Nueva función para reiniciar el estado al cerrar sesión
     fun resetState() {
         _authState.value = AuthState.Idle
