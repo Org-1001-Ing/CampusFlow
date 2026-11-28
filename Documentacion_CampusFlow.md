@@ -129,15 +129,15 @@ Se emplea **Git** para el control de versiones local y **GitHub** como repositor
 El backend es 100% *Serverless* soportado por **Google Cloud (Firebase)**, garantizando disponibilidad, reglas de seguridad activas (`allow read, write: if true;`) y almacenamiento distribuido.
 
 ### 7.11. Enlace del repositorio en funcionamiento
-El código fuente completo y actualizado de la aplicación móvil se encuentra alojado y disponible en el siguiente repositorio público de GitHub:
-https://github.com/1nfinityOps/CampusFlow
+El código fuente completo y actualizado de la aplicación móvil se encuentra alojado y disponible en el siguiente repositorio de la Organización Institucional en GitHub:
+https://github.com/Org-1001-Ing/CampusFlow
 
 ## 8. Conclusiones
-1. **Se implementó** un sistema de Autenticación seguro mediante correo y contraseña, incluyendo la funcionalidad de recuperación de clave vía correo electrónico.
-2. **Se desarrolló** un gestor de tareas privado y personalizado utilizando el método Kanban con aislamiento de datos por usuario.
-3. **Se construyó** el módulo de Horarios de Clases adaptativo (Directorio para profesores / Agenda para alumnos) y **se integró** el Simulador de Calificaciones con validación estricta de rangos (0-100).
+1. **Se implementó** un sistema de Autenticación seguro mediante correo institucional y Google Sign-In, incluyendo la funcionalidad de recuperación de clave vía correo electrónico.
+2. **Se desarrolló** un gestor de tareas privado y personalizado utilizando el método Kanban con aislamiento de datos por usuario en Firestore.
+3. **Se construyó** el módulo de Horarios de Clases adaptativo (Directorio global para profesores / Agenda privada para alumnos) y **se integró** el Simulador de Calificaciones con validación estricta de rangos (0-100).
 4. **Se integró** el portal de Avisos Institucionales con notificaciones emergentes (Snackbar) en tiempo real, filtros dinámicos por categoría, borrado de comunicados y control de roles mediante el dominio `@admin.ut.edu.mx`.
-5. **Se diseñó** una interfaz gráfica altamente moderna aplicando *Glassmorphism*, fondos líquidos animados en tiempo real, alternancia de tema Oscuro/Claro dinámico, avatares guardados mediante codificación Base64 en Firestore y animaciones vectoriales de Lottie.
+5. **Se diseñó** una interfaz gráfica altamente moderna y funcional (UI/UX) aplicando *Glassmorphism*, fondos líquidos animados, alternancia de tema Oscuro/Claro dinámico, y ventanas emergentes personalizadas (Dialogs de Cristal), avatares guardados mediante codificación Base64 y animaciones vectoriales de Lottie.
 
 ## 9. Bibliografía
 1. Google. (2026). *Jetpack Compose Documentation*. Android Developers. https://developer.android.com/jetpack/compose
